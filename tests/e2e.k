@@ -21,5 +21,10 @@ fn main() {
     // 03: zero skew replay
     let r0 = realtime_lipsync::align_clocks(48000, 48000, 90000, 90000, 10);
     assert(r0.ok && r0.skew_ms == 0 && r0.in_sync);
+    // diagnostic coverage
+    assert(realtime_lipsync::lipsync_diagnostic(0) == "ok");
+    assert(realtime_lipsync::lipsync_diagnostic(1) == "invalid_clock_rate_or_threshold");
+    assert(realtime_lipsync::lipsync_diagnostic(99) == "unknown_lipsync_error");
+    assert(realtime_lipsync::lipsync_diagnostic(-1) == "unknown_lipsync_error");
     print("E2E OK");
 }
