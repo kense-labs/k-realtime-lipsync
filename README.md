@@ -1,6 +1,6 @@
 # k-realtime-lipsync
 
-K0559 · 音画时钟同步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0559 · 音画时钟同步 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 音画 RTP 时钟同步（48kHz 音频 / 90kHz 视频）：换算毫秒偏差并依据同步容限判定保持、跳帧或等待。
 
@@ -11,7 +11,7 @@ K0559 · 音画时钟同步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_lipsync;`：
 
 ```sh
-k add kense-labs/k-realtime-lipsync --version "^0.1.0"
+k add kense-labs/k-realtime-lipsync --version "^0.1.1"
 k lock
 k audit
 ```
