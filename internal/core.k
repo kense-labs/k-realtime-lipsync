@@ -1,0 +1,8 @@
+namespace core;
+import std;
+
+fn rtp_to_ms(rtp_ts: i64, clock_hz: i64) -> i64 {
+    return (rtp_ts * 1000) / clock_hz;
+}
+
+fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }

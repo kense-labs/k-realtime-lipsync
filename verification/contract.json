@@ -1,0 +1,8 @@
+{
+  "scope": "音画 RTP 时钟同步（48kHz 音频 / 90kHz 视频）：换算毫秒偏差并依据同步容限判定保持、跳帧或等待。",
+  "domain": "音视频 RTP 时间戳差、同步容限边界（如 45ms）及超前/滞后动作组合。",
+  "mutant": [
+    "abs_skew <= max_skew_ms",
+    "abs_skew < max_skew_ms"
+  ]
+}
