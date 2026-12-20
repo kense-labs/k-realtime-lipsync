@@ -1,6 +1,6 @@
 namespace realtime_lipsync;
 import std;
-import .internal.core;
+import .internal.realtime_lipsync_core;
 
 // Action: 0=IN_SYNC, 1=DROP_VIDEO (video behind audio), 2=HOLD_VIDEO (video ahead of audio)
 struct SyncDecision {
@@ -27,10 +27,10 @@ fn align_clocks(
     if audio_hz <= 0 || video_hz <= 0 || audio_rtp < 0 || video_rtp < 0 || max_skew_ms < 1 {
         return SyncDecision { ok: false, rc: 1, .. };
     }
-    let a_ms = core::rtp_to_ms(audio_rtp, audio_hz);
-    let v_ms = core::rtp_to_ms(video_rtp, video_hz);
+    let a_ms = realtime_lipsync_core::rtp_to_ms(audio_rtp, audio_hz);
+    let v_ms = realtime_lipsync_core::rtp_to_ms(video_rtp, video_hz);
     let skew = v_ms - a_ms;
-    let abs_skew = core::abs_i64(skew);
+    let abs_skew = realtime_lipsync_core::abs_i64(skew);
     if abs_skew <= max_skew_ms {
         return SyncDecision { ok: true, rc: 0, skew_ms: skew, action: 0, in_sync: true };
     }

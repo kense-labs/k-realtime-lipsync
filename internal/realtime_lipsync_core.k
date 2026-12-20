@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_lipsync_core;
 import std;
 
 fn rtp_to_ms(rtp_ts: i64, clock_hz: i64) -> i64 {
