@@ -11,13 +11,13 @@ struct SyncDecision {
     in_sync: bool = false,
 }
 
-fn lipsync_diagnostic(rc: i64) -> const u8[:] {
+inline fn lipsync_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_clock_rate_or_threshold"; }
     return "unknown_lipsync_error";
 }
 
-fn align_clocks(
+inline fn align_clocks(
     audio_rtp:   i64,
     audio_hz:    i64,
     video_rtp:   i64,
